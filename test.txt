@@ -1,0 +1,3 @@
+Validation Status	Latitude	Longitude	SR Name	PS Name	SR Radius(miles)	Center Line(feet)
+for Boyds Corner	39.503973	-75.684404	BAYBERRY	BAYBERRY	0.5	120 - 1555741
+South Georgetown	38.662138	-75.318817	DEEP BRANCH	DEEP BRANCH	0.5	120 - 1555742
