@@ -1,0 +1,31 @@
+name: E2E Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      selenium:
+        image: selenium/standalone-chrome:latest
+        ports:
+          - 4444:4444
+        options: >-
+          --shm-size=2g
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        run: npm ci
+      - name: Wait for Selenium
+        run: |
+          for i in {1..30}; do
+            if curl -sSf http://localhost:4444/wd/hub/status; then echo 'Selenium up' && break; fi
+            sleep 1
+          done
+      - name: Run E2E
+        run: USE_SELENIUM=true npm run e2e
