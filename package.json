@@ -1,0 +1,14 @@
+{
+  "name": "protractor-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "webdriver-update": "npx webdriver-manager update --gecko=false",
+    "webdriver-start": "npx webdriver-manager start",
+    "e2e": "npx protractor protractor.conf.js"
+  },
+  "devDependencies": {
+    "protractor": "^7.0.0",
+    "chromedriver": "^116.0.0"
+  }
+}
